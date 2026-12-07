@@ -1,5 +1,13 @@
 # Edit news items here. New items are displayed in reverse chronological order.
 
+- date: 2026-12-04
+  title: >-
+    I attended the <a href='https://www.dagstuhl.de/de/seminars/seminar-calendar/seminar-details/26491' target='_blank' rel='noopener noreferrer'>Dagstuhl Seminar on Immersive Analytics and Artificial Intelligence (IAxAI)</a>. It was wonderful to meet so many friends there!
+
+- date: 2026-11-01
+  title: >-
+    The <a href='https://genai4health.github.io/2026-NeurIPS/' target='_blank' rel='noopener noreferrer'>GenAI4Health Workshop at NeurIPS 2026</a> selected our <a href='https://arxiv.org/abs/2609.30467' target='_blank' rel='noopener noreferrer'>paper on factuality evaluation of medical answers</a> for an <b>oral presentation</b> on December 12 in Sydney.
+
 - date: 2026-09-25
   title: >-
     Our paper, <a href='https://arxiv.org/pdf/2605.13625' target='_blank' rel='noopener noreferrer'>How to Interpret Agent Behavior</a>, has been accepted to <b>NeurIPS 2026</b>!
