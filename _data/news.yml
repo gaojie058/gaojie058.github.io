@@ -1,8 +1,20 @@
 # Edit news items here. New items are displayed in reverse chronological order.
 
+- date: 2026-12-17
+  title: >-
+    Our paper, <a href='https://arxiv.org/abs/2609.32776' target='_blank' rel='noopener noreferrer'>On the Behavioral Traits of LLM Agents</a>, has been accepted to <b>ICLR 2027</b>!
+
+- date: 2026-12-12
+  title: >-
+    Our first <a href='https://iab-agents.github.io/' target='_blank' rel='noopener noreferrer'>Interpreting Agent Behavior (IAB) Workshop</a> at NeurIPS 2026 in Sydney was a great success! Thank you to all our <a href='https://iab-agents.github.io/#speakers' target='_blank' rel='noopener noreferrer'>speakers</a>, <a href='https://iab-agents.github.io/accepted-papers/' target='_blank' rel='noopener noreferrer'>authors</a>, <a href='https://iab-agents.github.io/committee/' target='_blank' rel='noopener noreferrer'>reviewers</a>, and <a href='https://iab-agents.github.io/#organizers' target='_blank' rel='noopener noreferrer'>organizers</a>, and to <a href='https://deepmind.google/' target='_blank' rel='noopener noreferrer'>Google DeepMind</a>, <a href='https://www.abaka.ai/' target='_blank' rel='noopener noreferrer'>Abaka AI</a>, and <a href='https://contralabs.com/creative-human-data' target='_blank' rel='noopener noreferrer'>Contra Labs</a> for their generous sponsorship.
+
 - date: 2026-12-04
   title: >-
     I attended the <a href='https://www.dagstuhl.de/de/seminars/seminar-calendar/seminar-details/26491' target='_blank' rel='noopener noreferrer'>Dagstuhl Seminar on Immersive Analytics and Artificial Intelligence (IAxAI)</a>. It was wonderful to meet so many friends there!
+
+- date: 2026-11-06
+  title: >-
+    I presented <a href='https://www.clsp.jhu.edu/events/interpreting-agent-behavior-a-human-centered-approach/' target='_blank' rel='noopener noreferrer'>Interpreting Agent Behavior: A Human-Centered Approach</a> as part of the <b>CLSP Seminar</b> series at Johns Hopkins University.
 
 - date: 2026-11-01
   title: >-
@@ -10,7 +22,7 @@
 
 - date: 2026-09-25
   title: >-
-    Our paper, <a href='https://arxiv.org/pdf/2605.13625' target='_blank' rel='noopener noreferrer'>How to Interpret Agent Behavior</a>, has been accepted to <b>NeurIPS 2026</b>!
+    Our paper, <a href='https://arxiv.org/pdf/2605.13625' target='_blank' rel='noopener noreferrer'>How to Interpret Agent Behavior</a>, has been accepted to <b>NeurIPS 2026</b>! The paper introduces <a href="https://github.com/gaojie058/Act-onomy" target="_blank" rel="noopener noreferrer">Actonomy (ACT*ONOMY)</a>, a taxonomy that brings a human-centered perspective to describing and analyzing what AI agents do at runtime. This paper also shapes the core idea of our <a href="https://iab-agents.github.io/" target="_blank" rel="noopener noreferrer">Interpreting Agent Behavior (IAB) Workshop</a>.
 
 - date: 2026-08-24
   title: >-
@@ -22,7 +34,11 @@
 
 - date: 2026-08-24
   title: >-
-    Our paper, <b>Accurate but Not Humble: Evaluating Epistemic Humility in LLM Agents under Knowledge Conflict</b>, has been accepted to <b>EMNLP 2026 Findings</b>.
+    Our paper, <a href='https://aclanthology.org/2026.findings-emnlp.2128/' target='_blank' rel='noopener noreferrer'>Accurate but Not Humble: Evaluating Epistemic Humility in LLM Agents under Knowledge Conflict</a>, has been accepted to <b>EMNLP 2026 Findings</b>.
+
+- date: 2026-08-09
+  title: >-
+    I will join <a href="https://www.monash.edu/it" target="_blank" rel="noopener noreferrer">Monash University, Australia</a>, as a <strong>Lecturer (i.e., Assistant Professor)</strong> in <a href="https://www.monash.edu/it/hcc" target="_blank" rel="noopener noreferrer">Human-Centered Computing</a> in <strong>April 2027</strong>. I will build the <a href="/monash">Interpretive Agentic AI Lab (IAA Lab)</a> to develop and evaluate AI agents and help users use them more effectively. I am recruiting <a href="/monash#open-positions">1–2 PhD students</a> to start in mid- to late 2027 or early 2028. <a class="news-lab-link" href="/monash">Join IAA Lab <span aria-hidden="true">↗</span></a>
 
 - date: 2026-07-15
   title: >-
@@ -30,7 +46,7 @@
 
 - date: 2026-07-10
   title: >-
-    Organizing the <a href='https://iab-agents.github.io/' target='_blank'>IAB Workshop @NeurIPS 2026</a>, on bringing interpretation methods from HCI and the social sciences to build interpretability for autonomous agents.
+    I am leading the first <a href="https://iab-agents.github.io/" target="_blank" rel="noopener noreferrer">Interpreting Agent Behavior (IAB) Workshop</a> at <strong>NeurIPS 2026</strong>. The workshop explores how methods from HCI and the social sciences can help people understand what autonomous AI agents do.
 - date: 2026-06-15
   title: >-
     Gave a talk, &ldquo;Toward Seeing What Agents Do: Interpretive Work in the Age of Agentic AI,&rdquo; at <b>Monash University</b>

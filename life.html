@@ -18,7 +18,7 @@ permalink: /life/
   <a class="skip-link" href="#main">Skip to content</a>
   <header class="site-header">
     <div class="nav-inner">
-      <a class="nav-name" href="{{ '/#home' | relative_url }}">Jie Gao</a>
+      <a class="nav-name" href="{{ '/#home' | relative_url }}">{{ site.data.profile.navbar_name }}</a>
       <button class="menu-toggle" type="button" aria-expanded="false" aria-controls="site-nav">Menu <span aria-hidden="true">＋</span></button>
       <nav id="site-nav" aria-label="Main navigation">
         <a href="{{ '/#home' | relative_url }}">Home</a>
@@ -55,7 +55,7 @@ permalink: /life/
         <figure><a href="{{ '/assets/images/etc/cat2.jpg' | relative_url }}"><img src="{{ '/assets/images/etc/cat2.jpg' | relative_url }}" alt="Cat in Baltimore, June 2025" loading="lazy" decoding="async"></a><figcaption>Meow! I am a <b>smart</b> cat.</figcaption></figure>
       </div>
     </section>
-    <footer class="site-footer"><span>{{ site.data.profile.primary_name }}</span><div><a href="{{ '/' | relative_url }}">Home</a><a href="#main">Back to top ↑</a></div></footer>
   </main>
+  {% include lab-footer.html %}
 </body>
 </html>

@@ -3,12 +3,12 @@ layout: null
 title : About Monash University
 navbar_title: Monash
 description: >-
-  Join the Interpretive Agentic AI Lab (IAA Lab) at Monash University. Jie
-  (Sophia) Gao is recruiting PhD students, visiting students, and interns to
+  Join the Interpretive Agentic AI Lab (IAA Lab) at Monash University. Sophia Gao
+  is recruiting PhD students, visiting students, and interns to
   work on interpreting and controlling the behavior of AI agents.
 keywords: >-
   IAA Lab, Interpretive Agentic AI Lab, Monash University PhD, Monash
-  Human-Centered Computing, PhD position agentic AI, Jie Gao Monash,
+  Human-Centered Computing, PhD position agentic AI, Sophia Gao Monash,
   PhD scholarship human-AI interaction
 ---
 
@@ -23,11 +23,11 @@ keywords: >-
   <link rel="stylesheet" href="{{ '/assets/css/monash-sewon.css' | relative_url }}">
   <script src="{{ '/assets/js/design-sewon.js' | relative_url }}" defer></script>
 </head>
-<body>
+<body id="monash">
   <a class="skip-link" href="#main">Skip to content</a>
   <header class="site-header">
     <div class="nav-inner">
-      <a class="nav-name" href="{{ '/' | relative_url }}">Jie Gao</a>
+      <a class="nav-name" href="{{ '/' | relative_url }}">{{ site.data.profile.navbar_name }}</a>
       <button class="menu-toggle" type="button" aria-expanded="false" aria-controls="site-nav">Menu <span aria-hidden="true">＋</span></button>
       <nav id="site-nav" aria-label="Main navigation">
         <a href="{{ '/' | relative_url }}">Home</a>
@@ -50,7 +50,6 @@ keywords: >-
 
 <!-- ===== Hero ===== -->
 <section class="mn-hero" aria-labelledby="monash-heading">
-    <p class="mn-eyebrow">IAA Lab · Monash University</p>
     <h1 id="monash-heading">{{ mn.hero.title | default: page.title }}</h1>
     {% if mn.hero.lead %}
     <p class="mn-hero-lead">{{ mn.hero.lead | replace: '%EMAIL%', email_link }}</p>
@@ -64,13 +63,13 @@ keywords: >-
 
     {% if mn.hero.image %}
     <figure class="mn-figure">
-        <img src="{{ mn.hero.image.src | relative_url }}" alt="{{ mn.hero.image.alt | default: 'Woodside Building for Technology and Design at Monash University, Clayton campus' | strip_newlines | strip }}" decoding="async" fetchpriority="high">
-        {% if mn.hero.image.caption or mn.hero.image.credit %}
-        <figcaption>
-            {{ mn.hero.image.caption }}
-            {% if mn.hero.image.credit %}<span class="credit">{{ mn.hero.image.credit }}</span>{% endif %}
-        </figcaption>
+        {% if mn.hero.image.source %}
+        <a href="{{ mn.hero.image.source }}" target="_blank" rel="noopener" title="{{ mn.hero.image.credit | strip_html | escape }}">
         {% endif %}
+        <img src="{{ mn.hero.image.src | relative_url }}" alt="{{ mn.hero.image.alt | default: 'Woodside Building for Technology and Design at Monash University, Clayton campus' | strip_newlines | strip }}" decoding="async" fetchpriority="high">
+        {% if mn.hero.image.source %}</a>{% endif %}
+        {% if mn.hero.image.credit %}<span class="mn-photo-credit">{{ mn.hero.image.credit | replace: '%SOURCE%', mn.hero.image.source }}</span>{% endif %}
+        {% if mn.hero.image.caption %}<figcaption>{{ mn.hero.image.caption }}</figcaption>{% endif %}
     </figure>
     {% endif %}
 </section>
@@ -135,13 +134,7 @@ keywords: >-
             <div class="mn-role">
                 <h3>{{ role.name }}{% if role.when %}<span class="when">{{ role.when }}</span>{% endif %}</h3>
                 {% if role.description %}{% assign scan = role.description | downcase %}<p{% if scan contains 'todo:' %} class="mn-todo"{% endif %}>{{ role.description }}</p>{% endif %}
-                {%- comment -%}
-                  `notes:` (admission requirements) and `funding:` (scholarships) are both
-                  lists of {title, link, items} and render the same way, requirements first.
-                {%- endcomment -%}
-                {% assign blocks = role.notes | default: role.funding %}
-                {% if role.notes and role.funding %}{% assign blocks = role.notes | concat: role.funding %}{% endif %}
-                {% for block in blocks %}
+                {% for block in role.notes %}
                 <div class="mn-block">
                     <div class="k">{% if block.link %}<a href="{{ block.link }}" target="_blank">{{ block.title }}</a>{% else %}{{ block.title }}{% endif %}</div>
                     <ul>
@@ -152,6 +145,32 @@ keywords: >-
                     </ul>
                 </div>
                 {% endfor %}
+                {% if role.funding %}
+                <div class="mn-funding">
+                    {% for group in role.funding %}
+                    <div class="mn-funding-group">
+                        {% if group.title %}<h4>{{ group.title }}</h4>{% endif %}
+                        <ul>
+                            {% for award in group.items %}
+                            <li><a href="{{ award.link }}" target="_blank">{{ award.name }}</a></li>
+                            {% endfor %}
+                        </ul>
+                        <dl class="mn-deadlines" aria-label="Application deadlines">
+                            {% for round in group.deadlines %}
+                            <div>
+                                <dt>{{ round.name }}</dt>
+                                <dd>
+                                    <time datetime="{{ round.deadline }}">{{ round.deadline | date: "%d %B %Y" }}</time>
+                                    {% if round.applicants == "Domestic" %}<span>(Domestic)</span>{% endif %}
+                                </dd>
+                            </div>
+                            {% endfor %}
+                        </dl>
+                        {% if group.note %}<p class="mn-funding-note">{{ group.note }}</p>{% endif %}
+                    </div>
+                    {% endfor %}
+                </div>
+                {% endif %}
             </div>
             {% endfor %}
         </div>
@@ -181,11 +200,7 @@ keywords: >-
     {% endif %}
 </section>
 {% endfor %}
-    <footer class="site-footer">
-      <span>{{ site.data.profile.primary_name }}</span>
-      <div><a href="{{ '/' | relative_url }}">Back to homepage</a><a href="#main">Back to top ↑</a></div>
-    </footer>
   </main>
-  <div class="monash-footer">Interpretive Agentic AI Lab · Monash University</div>
+  {% include lab-footer.html %}
 </body>
 </html>

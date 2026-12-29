@@ -1,0 +1,77 @@
+# Exact venue names before track or acceptance notes. Unlisted venues keep their full name.
+
+# https://iclr.cc/
+"International Conference on Learning Representations (ICLR 2027)":
+  label: "ICLR 2027"
+  icon: iclr.png
+  track: "Main Conference"
+
+# https://neurips.cc/
+"NeurIPS 2026 Workshop on Generative AI for Health (GenAI4Health)":
+  label: "NeurIPS 2026"
+  icon: neurips.png
+  workshop: "GenAI4Health Workshop"
+
+# https://neurips.cc/
+"Conference on Neural Information Processing Systems (NeurIPS 2026)":
+  label: "NeurIPS 2026"
+  icon: neurips.png
+  track: "Main Conference"
+
+# https://2026.emnlp.org/
+"11th Workshop on Financial Technology and Natural Language Processing (FinNLP 2026) at EMNLP 2026":
+  label: "EMNLP 2026"
+  icon: emnlp.png
+  workshop: "FinNLP Workshop"
+
+# https://2026.emnlp.org/
+"Conference on Empirical Methods in Natural Language Processing (EMNLP 2026)":
+  label: "EMNLP 2026"
+  icon: emnlp.png
+
+# https://conf.researchr.org/home/icpc-2026
+"IEEE/ACM International Conference on Program Comprehension (ICPC 2026)":
+  label: "ICPC 2026"
+  icon: icpc2026.png
+  track: "Research Track"
+
+# https://2025.emnlp.org/
+"Fourth Workshop on Bridging Human-Computer Interaction and Natural Language Processing (HCI+NLP), at the Conference on Empirical Methods in Natural Language Processing (EMNLP 2025)":
+  label: "EMNLP 2025"
+  icon: emnlp.png
+  workshop: "HCI+NLP Workshop"
+
+# https://chi2024.acm.org/
+"ACM Conference on Human Factors in Computing Systems (CHI 2024)":
+  label: "CHI 2024"
+  icon: chi2024-mark.svg
+  track: "Main Conference"
+
+# https://uist.acm.org/2023/
+"ACM Symposium on User Interface Software and Technology (UIST 2023)":
+  label: "UIST 2023"
+  icon: uist2023.png
+  track: "Main Conference"
+
+# https://commons.wikimedia.org/wiki/File:Association_for_Computing_Machinery_(ACM)_logo.svg
+"ACM Transactions on Computer-Human Interaction (TOCHI 2023)":
+  label: "TOCHI 2023"
+  icon: acm.svg
+  track: "Journal"
+
+# https://commons.wikimedia.org/wiki/File:Association_for_Computing_Machinery_(ACM)_logo.svg
+"Proceedings of the ACM on Interactive, Mobile, Wearable and Ubiquitous Technologies (IMWUT 2023)":
+  label: "IMWUT 2023"
+  icon: acm.svg
+  track: "Journal"
+
+# https://conf.researchr.org/home/icsme-2023
+"IEEE International Conference on Software Maintenance and Evolution (ICSME 2023)":
+  label: "ICSME 2023"
+  icon: icsme2023.png
+  track: "Research Track"
+
+# https://chi2022.acm.org/
+"ACM Conference on Human Factors in Computing Systems (CHI 2022)":
+  label: "CHI 2022"
+  icon: chi2022.png

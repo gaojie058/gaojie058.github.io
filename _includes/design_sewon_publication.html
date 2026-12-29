@@ -1,23 +1,69 @@
 {% assign pub = include.paper %}
-{% assign paper_url = nil %}
+{% assign paper_url = pub.links['Accepted papers'] %}
 {% for link in pub.links %}
   {% if link[0] == 'Paper' %}
     {% assign paper_url = link[1].url | default: link[1] %}
   {% endif %}
 {% endfor %}
-<li class="publication">
-  <span class="pub-year">{{ pub.date | date: '%Y' }}</span>
+{% assign pub_year = pub.date | date: '%Y' %}
+<li class="publication{% if pub_year != previous_pub_year %} year-start{% endif %}">
+  <span class="pub-year">{{ pub_year }}</span>
+  {% assign previous_pub_year = pub_year %}
   <div>
     <h3>{% if paper_url %}<a href="{{ paper_url }}">{{ pub.title }}</a>{% else %}{{ pub.title }}{% endif %}</h3>
-    <p class="pub-authors">{% for author in pub.authors %}{% if author contains 'Jie Gao' %}<strong>{{ author }}</strong>{% else %}{{ author }}{% endif %}{% unless forloop.last %}, {% endunless %}{% endfor %}</p>
+    <p class="pub-authors">{% for author in pub.authors %}<span class="pub-author">{% if author contains 'Jie Gao' %}<strong>{{ author }}</strong>{% else %}{{ author }}{% endif %}{% unless forloop.last %},{% endunless %}</span>{% unless forloop.last %}&#32;{% endunless %}{% endfor %}</p>
     {% assign author_string = pub.authors | join: '|' %}
     {% if author_string contains '#' %}<p class="pub-corresponding-note"># Corresponding author</p>{% endif %}
     <div class="pub-meta">
-      <span class="pub-venue">{{ page.publication_venues[pub.title] | default: pub.pub }}{% if pub.acceptance_note %} · {{ pub.acceptance_note | escape }}{% endif %}</span>
+      {% assign venue_text = page.publication_venues[pub.title] | default: pub.pub %}
+      {% assign venue_parts = venue_text | split: ' · ' %}
+      {% assign venue_name = venue_parts | first %}
+      {% assign venue = site.data.venue_icons[venue_name] %}
+      {% assign track = venue.workshop | default: venue_parts[1] | default: venue.track %}
+      {% if venue %}
+        <details class="pub-venue venue-details">
+          <summary title="{{ venue_name | escape }}">
+            <span class="venue-name">
+              <img src="{{ '/assets/images/venues/' | append: venue.icon | relative_url }}" alt="" width="22" height="22" loading="lazy">
+              <strong>{{ venue.label | escape }}</strong>
+            </span>
+            {% if track and track != 'Main Conference' %}<span class="pub-track">· {{ track | escape }}</span>{% endif %}
+            {% if pub.acceptance_note %}<span>· {{ pub.acceptance_note | escape }}</span>{% endif %}
+          </summary>
+          <span class="venue-full">{{ venue_name | escape }}</span>
+        </details>
+      {% else %}
+        <span class="pub-venue">{{ venue_text | remove: ' · Main Conference' }}{% if pub.acceptance_note %} · {{ pub.acceptance_note | escape }}{% endif %}</span>
+      {% endif %}
       <span class="pub-links">
         {% for link in pub.links %}
           {% assign link_url = link[1].url | default: link[1] %}
-          <a href="{{ link_url }}"{% if link[1].target == '_blank' %} target="_blank" rel="noopener noreferrer"{% endif %}>[{{ link[0] }}]</a>
+          {% assign label = link[0] %}
+          {%- capture icon -%}
+            {%- case label -%}
+              {%- when 'Paper' -%}
+                <path d="M6 2.5h8l5.5 5.5v12A1.5 1.5 0 0 1 18 21.5H6A1.5 1.5 0 0 1 4.5 20V4A1.5 1.5 0 0 1 6 2.5Z"/>
+                <path d="M13.5 3v5.5H19M8.5 12.5h7m-7 4h5"/>
+              {%- when 'Code' -%}
+                <path d="m7 6.5-5.5 5.5L7 17.5m10-11 5.5 5.5-5.5 5.5M14 3.5l-4 17"/>
+              {%- when 'Data' -%}
+                <ellipse cx="12" cy="5.5" rx="8.5" ry="3.25"/>
+                <path d="M3.5 5.5v13c0 4.33 17 4.33 17 0v-13M3.5 12c0 4.33 17 4.33 17 0"/>
+              {%- when 'Website' -%}
+                <circle cx="12" cy="12" r="9.5"/>
+                <ellipse cx="12" cy="12" rx="4" ry="9.5"/>
+                <path d="M2.5 12h19"/>
+            {%- endcase -%}
+          {%- endcapture -%}
+          <a href="{{ link_url }}"{% if link[1].target == '_blank' %} target="_blank" rel="noopener noreferrer"{% endif %}
+             {% if link[1].icon or icon != empty %}class="pub-icon" title="{{ label }}" aria-label="{{ label }} for {{ pub.title | escape }}"{% endif %}>
+            {%- if link[1].icon -%}
+              <img src="{{ link[1].icon | relative_url }}" width="16" height="16" alt="">
+            {%- elsif icon != empty -%}
+              <svg aria-hidden="true" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">{{ icon }}</svg>
+            {%- endif -%}
+            {{- label | escape -}}
+          </a>
         {% endfor %}
       </span>
     </div>

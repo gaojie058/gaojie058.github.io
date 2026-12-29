@@ -1,11 +1,12 @@
 ---
 layout: null
 title: Human-Centered Interpretation of Agentic AI
-seo_title: Jie Gao | Human-Centered Interpretation of Agentic AI
 permalink: /
 featured_papers:
+  - "On the Behavioral Traits of LLM Agents"
   - "Where Does Retrieval-Based Open-Ended Evaluation Fail? Automatic Taxonomy Induction from Long-Form Medical Answer Factuality Verification"
   - "How to Interpret Agent Behavior"
+  - "GreenAudit-Bench: Evidence-Grounded Auditing of Compositional Greenwashing in Corporate Sustainability Disclosures"
   - "Using Grounded Theory for Agent Behavior Analysis at Scale"
   - "Agent-as-Peer-Debriefer: A Multi-Agent Framework with Perspective-Based Refinement for Qualitative Analysis"
   - "Accurate but Not Humble: Evaluating Epistemic Humility in LLM Agents under Knowledge Conflict"
@@ -43,7 +44,7 @@ publication_venues:
   <a class="skip-link" href="#main">Skip to content</a>
   <header class="site-header">
     <div class="nav-inner">
-      <a class="nav-name" href="#home">Jie Gao</a>
+      <a class="nav-name" href="#home">{{ site.data.profile.navbar_name }}</a>
       <button class="menu-toggle" type="button" aria-expanded="false" aria-controls="site-nav">Menu <span aria-hidden="true">＋</span></button>
       <nav id="site-nav" aria-label="Main navigation">
         <a href="#home" aria-current="location">Home</a>
@@ -63,14 +64,15 @@ publication_venues:
   {% endif %}
   <main id="main" class="paper">
     <section class="profile" aria-labelledby="profile-name">
-      <img class="portrait" src="{{ site.data.profile.portrait_url | relative_url }}" alt="{{ site.data.profile.primary_name }}" width="224" height="224" fetchpriority="high">
+      <img class="portrait" src="{{ site.data.profile.portrait_url | relative_url }}" alt="{{ site.data.profile.full_name }}" width="224" height="224" fetchpriority="high">
       <div class="profile-copy">
-        <h1 id="profile-name">{{ site.data.profile.primary_name | replace: '(Sophia)', '<span>(Sophia)</span>' }}</h1>
-        <p class="position">{% for position in site.data.profile.positions %}{{ position.name }}{% unless forloop.last %}<br>{% endunless %}{% endfor %}</p>
-        <div class="affiliations">
-          <a href="https://malonecenter.jhu.edu/">Malone Center for Engineering in Healthcare</a>
-          <a href="https://ai.jhu.edu/">Data Science and AI Institute</a>
-          <a href="https://www.clsp.jhu.edu/">Center for Language and Speech Processing</a>
+        <h1 id="profile-name">{{ site.data.profile.full_name }}</h1>
+        <div class="position">
+          {% for position in site.data.profile.positions %}
+          <div class="position-row">
+            {{ position.name }}{% if position.logo %}&nbsp;<img src="{{ position.logo | relative_url }}" alt="" width="24" height="24">{% endif %}
+          </div>
+          {% endfor %}
         </div>
         <p class="email">Email: <a href="mailto:{{ site.data.profile.email }}">{{ site.data.profile.email }}</a></p>
         <div class="profile-links" aria-label="Profile links">
@@ -82,23 +84,34 @@ publication_venues:
       </div>
     </section>
 
-    <section class="introduction" aria-labelledby="intro-heading">
+    {% assign openings = site.data.monash.sections | where: "title", "Open Positions" | first %}
+    {% assign phd = openings.roles | where_exp: "role", "role.funding" | first %}
+    {% assign groups = phd.funding.first.deadlines | group_by: "applicants" %}
+    <aside class="application-notice" aria-label="Applications to IAA Lab">
+      <p>I will join <a href="https://www.monash.edu/it" target="_blank" rel="noopener noreferrer">Monash University, Australia</a>, as a <strong>Lecturer (i.e., Assistant Professor)</strong> in <a href="https://www.monash.edu/it/hcc" target="_blank" rel="noopener noreferrer">Human-Centered Computing</a> in <strong>April 2027</strong>.
+        I’m recruiting both domestic and international PhD students for <a href="{{ '/monash' | relative_url }}#open-positions">IAA Lab at Monash University</a>.
+        The {{ phd.funding.first.deadlines.first.deadline | date: "%Y" }} scholarship deadlines are
+        {% for group in groups -%}
+          {% for round in group.items %}<time datetime="{{ round.deadline }}">{{ round.deadline | date: "%b %-d" }}</time>{% unless forloop.last %} and {% endunless %}{% endfor %} for {{ group.name | downcase }} applicants{% unless forloop.last %} and {% endunless %}
+        {%- endfor %}.
+        Research interns and visiting students can apply at any time.</p>
+    </aside>
+
+    <section class="introduction" aria-label="About me">
+      {% comment %}
       <h2 id="intro-heading">Human-Centered Interpretation of Agentic AI</h2>
       <p class="research-statement">Building a science of <strong>interpretive work</strong> across humans, autonomous agents, and their collaborations.</p>
-      <p>I am currently a <a href="https://malonecenter.jhu.edu/people/jie-gao/" target="_blank">Malone Postdoc Fellow</a> at <a href="https://www.jhu.edu/" target="_blank">Johns Hopkins University</a>, where I am mentored by <a href="https://www.cs.jhu.edu/~mdredze/" target="_blank">Mark Dredze</a>, <a href="https://www.ziangxiao.com/" target="_blank">Ziang Xiao</a>, and <a href="https://www.cs.jhu.edu/~cmhuang/" target="_blank">Chien-Ming Huang</a>. My research helps people make sense of large datasets and develop intuition from the insights they reveal. I use a range of social science methodologies to support this process. I also bring human perspectives into AI systems to make them more understandable, interpretable, and intuitive. My work is interdisciplinary, spanning AI, HCI, software engineering, and the social sciences. I publish my work in venues such as NeurIPS, EMNLP, CHI, TOCHI, and ICPC. I founded and currently lead the first <a href="https://iab-agents.github.io/" target="_blank" rel="noopener noreferrer">Interpreting Agent Behavior (IAB) Workshop</a>@NeurIPS 2026. I was also a co-organizer of the <a href="https://sites.google.com/view/llmsindatawork">LLMs as Research Tools workshop</a> @<a href="https://chi2024.acm.org/">CHI 2024</a>. Previously, I was a Postdoctoral Associate at <a href="https://m3s.mit.edu/" target="_blank">MIT's M3S program</a> in Singapore, advised by <a href="https://mitsloan.mit.edu/faculty/directory/thomas-w-malone" target="_blank">Thomas Malone</a>. I received my Ph.D. in Information Systems Technology and Design from <a href="https://www.sutd.edu.sg/" target="_blank">Singapore University of Technology and Design (SUTD)</a>, advised by <a href="https://simonperrault.github.io/" target="_blank">Simon Perrault</a>. During my Ph.D., I was a visiting student at the <a href="https://nd.edu/" target="_blank">University of Notre Dame</a> and the <a href="https://www.nus.edu.sg/" target="_blank">National University of Singapore</a>. See more in my <a href="{{ site.data.profile.cv_link | relative_url }}">CV</a>.</p>
+      {% endcomment %}
+      <p>I am a <a href="https://malonecenter.jhu.edu/people/jie-gao/" target="_blank">Malone Postdoc Fellow</a> at <a href="https://www.jhu.edu/" target="_blank">Johns Hopkins University</a>, where I work with <a href="https://www.cs.jhu.edu/~mdredze/" target="_blank">Mark Dredze</a>, <a href="https://www.ziangxiao.com/" target="_blank">Ziang Xiao</a>, and <a href="https://www.cs.jhu.edu/~cmhuang/" target="_blank">Chien-Ming Huang</a>. I am affiliated with the <a href="https://malonecenter.jhu.edu/" target="_blank" rel="noopener noreferrer">Malone Center for Engineering in Healthcare</a>, the <a href="https://www.clsp.jhu.edu/" target="_blank" rel="noopener noreferrer">Center for Language and Speech Processing</a> (CLSP), and the <a href="https://ai.jhu.edu/" target="_blank" rel="noopener noreferrer">Data Science and AI Institute</a> (DSAI).</p>
+      <p>My research lies at the intersection of natural language processing (NLP) and human-computer interaction (HCI). I’m increasingly interested in agent interpretability; understanding agent and multi-agent behavior; post-training language models; AI for scientific discovery and automated research; and the human and societal implications of AI. I am particularly interested in applying methods from HCI and the social sciences, such as qualitative data analysis and controlled human experiments, to fundamental AI problems. My broader goal is to make AI systems and agents more human-centered, interpretable, and intuitive. My work has been published at NeurIPS, EMNLP, CHI, TOCHI, and ICPC.</p>
+      <p>I also enjoy building research communities across disciplines. I founded and led the first <a href="https://iab-agents.github.io/" target="_blank" rel="noopener noreferrer">Interpreting Agent Behavior (IAB) Workshop</a> at <span class="inline-venue"><img src="{{ '/assets/images/venues/neurips.png' | relative_url }}" alt="" width="22" height="22">NeurIPS 2026</span>, which brought together HCI and interdisciplinary AI communities focused on emerging agent behavior and failure-mode analysis, and I previously co-organized the <a href="https://sites.google.com/view/llmsindatawork">LLMs as Research Tools Workshop</a> at <a class="inline-venue" href="https://chi2024.acm.org/"><img src="{{ '/assets/images/venues/chi2024-mark.svg' | relative_url }}" alt="" width="22" height="22">CHI 2024</a>.</p>
+      <p>Before joining Johns Hopkins, I was a Postdoctoral Associate in <a href="https://m3s.mit.edu/" target="_blank">MIT’s M3S program</a> in Singapore, working with <a href="https://mitsloan.mit.edu/faculty/directory/thomas-w-malone" target="_blank">Thomas Malone</a>. I earned my Ph.D. in Information Systems Technology and Design from the <a href="https://www.sutd.edu.sg/" target="_blank">Singapore University of Technology and Design (SUTD)</a>, advised by <a href="https://simonperrault.github.io/" target="_blank">Simon Perrault</a>. During my Ph.D., I was a visiting student at the <a href="https://nd.edu/" target="_blank">University of Notre Dame</a> and the <a href="https://www.nus.edu.sg/" target="_blank">National University of Singapore</a>. See my <a href="{{ site.data.profile.cv_link | relative_url }}">CV</a> for more details.</p>
     </section>
 
     <section class="content-section" id="news" aria-labelledby="news-heading">
-      <div class="section-heading"><h2 id="news-heading">News</h2><span>Recent updates</span></div>
+      <div class="section-heading"><h2 id="news-heading">News</h2></div>
       {% assign news = site.data.news | sort: 'date' | reverse %}
-      {% assign top_paper = news | where_exp: 'item', "item.title contains 'How to Interpret Agent Behavior'" | where_exp: 'item', "item.title contains 'accepted'" | first %}
-      {% assign news = news | where_exp: 'item', 'item != top_paper' %}
       <ul class="news-list">
-        <li class="top-news"><span class="top-news-label"><svg class="top-news-icon" aria-hidden="true" focusable="false" xmlns="http://www.w3.org/2000/svg" width="1em" height="1em" viewBox="0 0 24 24"><path fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M5 3h14m-1 10l-6-6l-6 6m6-6v14"/></svg>Top news</span><div>I will join <a href="https://www.monash.edu/it" target="_blank" rel="noopener noreferrer">Monash University, Australia</a>, as a <strong>Lecturer (i.e., Assistant Professor)</strong> in <a href="https://www.monash.edu/it/hcc" target="_blank" rel="noopener noreferrer">Human-Centered Computing</a> in <strong>April 2027</strong>. I will build the <a href="{{ '/monash' | relative_url }}">Interpretive Agentic AI Lab (IAA Lab)</a> to develop and evaluate AI agents and help users use them more effectively. I am recruiting <a href="{{ '/monash' | relative_url }}#open-positions">1–2 PhD students</a> to start in mid- to late 2027 or early 2028. <a class="news-lab-link" href="{{ '/monash' | relative_url }}">Join IAA Lab <span aria-hidden="true">↗</span></a></div></li>
-        <li class="top-news"><span class="top-news-label"><svg class="top-news-icon" aria-hidden="true" focusable="false" xmlns="http://www.w3.org/2000/svg" width="1em" height="1em" viewBox="0 0 24 24"><path fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M5 3h14m-1 10l-6-6l-6 6m6-6v14"/></svg>Top news</span><div>I am leading the first <a href="https://iab-agents.github.io/" target="_blank" rel="noopener noreferrer">Interpreting Agent Behavior (IAB) Workshop</a> at <strong>NeurIPS 2026</strong>. The workshop explores how methods from HCI and the social sciences can help people understand what autonomous AI agents do.</div></li>
-        {% if top_paper %}
-        <li class="top-news"><span class="top-news-label"><svg class="top-news-icon" aria-hidden="true" focusable="false" xmlns="http://www.w3.org/2000/svg" width="1em" height="1em" viewBox="0 0 24 24"><path fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M5 3h14m-1 10l-6-6l-6 6m6-6v14"/></svg>Top news</span><div>{{ top_paper.title }} The paper introduces <a href="https://github.com/gaojie058/Act-onomy" target="_blank" rel="noopener noreferrer">Actonomy (ACT*ONOMY)</a>, a taxonomy that brings a human-centered perspective to describing and analyzing what AI agents do at runtime. This paper also shapes the core idea of our <a href="https://iab-agents.github.io/" target="_blank" rel="noopener noreferrer">Interpreting Agent Behavior (IAB) Workshop</a>.</div></li>
-        {% endif %}
         {% for item in news limit: 4 %}
         <li><time datetime="{{ item.date | date: '%Y-%m-%d' }}">{{ item.date | date: '%b %Y' }}</time><div>{{ item.title }}</div></li>
         {% endfor %}
@@ -204,20 +217,23 @@ publication_venues:
     </section> -->
 
     <section class="content-section" id="publications" aria-labelledby="publications-heading">
-      <div class="section-heading"><h2 id="publications-heading">Selected publications</h2><a href="{{ scholar_url }}">Google Scholar <span aria-hidden="true">↗</span></a></div>
+      <div class="section-heading"><h2 id="publications-heading">Publications</h2></div>
+      {% assign visible_papers = page.featured_papers | slice: 0, 6 %}
+      {% assign previous_pub_year = nil %}
       <ol class="publication-list">
-        {% for title in page.featured_papers %}
+        {% for title in visible_papers %}
           {% assign paper = site.publications | where: 'title', title | first %}
           {% if paper %}{% include design_sewon_publication.html paper=paper %}{% endif %}
         {% endfor %}
       </ol>
       <details class="archive">
         <summary>More publications</summary>
+        {% assign previous_pub_year = nil %}
         <ol class="publication-list">
           {% assign papers = site.publications | sort: 'date' | reverse %}
           {% for paper in papers %}
             {% assign archive_venue = page.publication_venues[paper.title] | default: paper.pub %}
-            {% unless page.featured_papers contains paper.title %}
+            {% unless visible_papers contains paper.title %}
               {% unless archive_venue == "Preprint" %}
                 {% include design_sewon_publication.html paper=paper %}
               {% endunless %}
@@ -246,6 +262,13 @@ publication_venues:
     <div class="home-section-head"><h2>Talks</h2><span class="rule"></span></div>
     <h3 class="home-subhead">Invited Talks, Guest Lectures &amp; Tutorials</h3>
     <ul class="talk-list">
+        <li>
+            <span class="news-date">[2026.11]</span>
+            <div class="talk-body">
+                <div class="talk-title">&ldquo;Interpreting Agent Behavior: A Human-Centered Approach&rdquo;</div>
+                <div class="talk-venue"><a href="https://www.clsp.jhu.edu/events/interpreting-agent-behavior-a-human-centered-approach/" target="_blank" rel="noopener noreferrer">CLSP Seminar</a>, Johns Hopkins University</div>
+            </div>
+        </li>
         <li>
             <span class="news-date">[2026.06]</span>
             <div class="talk-body">
@@ -449,10 +472,7 @@ publication_venues:
         </li>
     </ul>
 </details></section>
-    <footer class="site-footer">
-      <span>{{ site.data.profile.primary_name }}</span>
-      <div><a href="mailto:{{ site.data.profile.email }}">Get in touch</a><a href="{{ '/life/' | relative_url }}">Life</a><a href="#home">Back to top ↑</a></div>
-    </footer>
   </main>
+  {% include lab-footer.html %}
 </body>
 </html>

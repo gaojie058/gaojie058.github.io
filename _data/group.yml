@@ -9,22 +9,21 @@ introduction: >-
 
 
 members:
+  - name: Jiarui (Jocelyn) Shao
+    role: Research Intern
+    affiliation: Master's student @ Johns Hopkins University
+    photo: /assets/images/group/jiarui-shao.jpg
+    photo_source: https://jiarui1213.github.io/assets/jocelyn-portrait.jpg
+    url: https://jiarui1213.github.io/
   - name: Yifan Zhang
     role: Research Intern
-    affiliation: PhD student, National University of Singapore
+    affiliation: PhD student @ National University of Singapore
     photo: /assets/images/group/yifan-zhang.jpg
     photo_source: https://yvonnefanf.github.io/imgs/ava.jpg
     url: https://yvonnefanf.github.io/index.html
-  # Added 2026-10-11; affiliation and photo verified from the linked homepage.
-  - name: Zhiyao Shu (Zoey)
-    role: Research Intern
-    affiliation: PhD student, George Mason University
-    photo: /assets/images/group/zhiyao-shu.jpg
-    photo_source: https://zhiyaoshu.github.io/avatar.jpg
-    url: https://zhiyaoshu.github.io/
   - name: Yue Xue
     role: Research Intern
-    affiliation: Head of AI Research, CertiK
+    affiliation: Head of AI Research @ CertiK
     photo: /assets/images/group/yue-xue.jpg
     photo_position: center 55%
     photo_source: https://bradmoonuestc.github.io/assets/img/prof_pic.jpg
@@ -34,7 +33,15 @@ members:
 # Keep their former role, add `period` for the dates, and optionally `now`
 # for their next position. The section stays hidden while the list is empty.
 alumni_title: Alumni
-alumni: []
+alumni:
+  # Internship dates and current role: https://zhiyaoshu.github.io/data/zoey_CV2026.pdf
+  - name: Zhiyao Shu (Zoey)
+    role: Research Intern
+    period: June 2024 – March 2025
+    now: a PhD student at George Mason University
+    photo: /assets/images/group/zhiyao-shu.jpg
+    photo_source: https://zhiyaoshu.github.io/avatar.jpg
+    url: https://zhiyaoshu.github.io/
 
 # HTML links are supported in these paragraphs. Add named funding bodies
 # only when their support has been confirmed.

@@ -14,8 +14,12 @@ its front matter:
 {%- endcomment -%}
 
 {%- assign seo_name = site.data.profile.navbar_name | default: site.title -%}
+{%- assign is_home = false -%}
+{%- if page.url == '/' or page.url == '/index.html' -%}{%- assign is_home = true -%}{%- endif -%}
 {%- if page.seo_title -%}
   {%- assign seo_title = page.seo_title -%}
+{%- elsif is_home -%}
+  {%- assign seo_title = seo_name | append: " | " | append: page.title -%}
 {%- elsif page.title -%}
   {%- assign seo_title = page.title | append: " - " | append: seo_name -%}
 {%- else -%}
@@ -25,8 +29,6 @@ its front matter:
 {%- assign seo_keywords = page.keywords | default: site.seo.keywords -%}
 {%- assign seo_image = page.image | default: site.seo.og_image | absolute_url -%}
 {%- assign seo_url = page.url | replace: 'index.html', '' | absolute_url -%}
-{%- assign is_home = false -%}
-{%- if page.url == '/' or page.url == '/index.html' -%}{%- assign is_home = true -%}{%- endif -%}
 
 <title>{{ seo_title }}</title>
 <meta name="description" content="{{ seo_description | escape }}">
@@ -120,7 +122,7 @@ identity, so keep it growing in _config.yml as new profiles appear.
   "@context": "https://schema.org",
   "@type": "WebSite",
   "url": "{{ '/' | absolute_url }}",
-  "name": {{ site.title | jsonify }},
+  "name": {{ seo_name | jsonify }},
   "description": {{ seo_description | jsonify }},
   "author": { "@id": "{{ '/' | absolute_url }}#person" }
 }

@@ -6,8 +6,9 @@ hero:
   # monash.edu or a stock site without checking that you may republish it.
   image:
     src: /assets/images/monash/woodside-building.jpg
+    source: https://commons.wikimedia.org/wiki/File:Woodside_Building_for_Technology_and_Design,_Monash_University,_Clayton_campus.jpg
     credit: >-
-      Photo by <a href="https://commons.wikimedia.org/wiki/File:Woodside_Building_for_Technology_and_Design,_Monash_University,_Clayton_campus.jpg" target="_blank">Monash Information Technology</a>, <a href="https://creativecommons.org/licenses/by-sa/4.0" target="_blank">CC BY-SA 4.0</a>, via Wikimedia Commons.
+      Photo by <a href="%SOURCE%" target="_blank">Monash Information Technology</a>, <a href="https://creativecommons.org/licenses/by-sa/4.0" target="_blank">CC BY-SA 4.0</a>, via Wikimedia Commons.
 
 sections:
 
@@ -29,13 +30,15 @@ sections:
 
   # ---- 02 -------------------------------------------------------------------
   - title: Interpretive Agentic AI Lab (IAA Lab)
-    # Quiet aside beside the section title. Delete this line once the site is up.
-    note: 
     paragraphs:
       - >
-        IAA Lab (Interpretive Agentic AI Lab) studies how to help people understand, build, evaluate, and use AI agents more effectively. Our goal is to support agent developers, trainers, evaluators, and end users in developing better agent systems and working effectively with agents. Using methods from the social sciences and HCI, we help people evaluate, monitor, visualize, debug, and oversee agents. Potential applications include AI agents for scientific research and discovery, software engineering, education and learning, and healthcare and wellbeing.
-      - >
-        As a cross-disciplinary team, we bring together perspectives from the AI, HCI, social sciences, and software engineering. We especially welcome students from these backgrounds. Students with other strong backgrounds are also welcome to contact us.
+        IAA Lab is a cross-disciplinary lab whose members have backgrounds in artificial
+        intelligence, human–computer interaction, software engineering, and the social sciences. Our
+        goal is to build a science of interpretive work across humans, autonomous agents, and their
+        collaborations. Through this work, we aim to address fundamental questions that human society faces,
+        such as how to use AI to accelerate scientific discovery and how to respond to the changes
+        AI brings to healthcare, education, organizations, and the economy. We welcome students from
+        any discipline who share these interests.
 
   # ---- 03 -------------------------------------------------------------------
   - title: Open Positions
@@ -53,33 +56,34 @@ sections:
           <a href="https://publicpolicydms.monash.edu/Monash/documents/2723244" target="_blank">Graduate Research Admissions Procedure</a>.
           International students must also satisfy the
           <a href="https://www.monash.edu/graduate-research/study/apply/english-language-proficiency-requirements-for-admission" target="_blank">English language requirements</a>.
-        # One labelled block holding the scholarship names, each linking to the Monash
-        # page that carries the current rate and eligibility rules. Deliberately no
-        # per-scheme blurb: the linked pages are authoritative and stay current, this
-        # list does not. Drop a line to hide a scheme, or delete `funding:` for all.
-        # Sir James McNeill is absent on purpose. It pays the same as the top two here
-        # but is restricted to Arts (Music), Engineering, Medicine and Science, so IT
-        # students are not eligible.
+        # Update round dates from Monash Graduate Research's application calendar.
         funding:
-          - title: Scholarships
-            link: https://www.monash.edu/graduate-research/study/scholarships/fees-scholarships
-            # Ordered by how likely a student is to actually receive one, not by size.
-            # A single application is considered for every scheme automatically, so the
-            # applicant never picks. CF-MGS leads because the enrolling faculty co-funds
-            # it and the number offered varies with that budget, which gives the faculty
-            # more room than the centrally funded schemes; it is still awarded on merit.
-            # The last two are two awards a year across all of Monash, long shots for anyone.
+          - deadlines:
+              - { name: Round 1, applicants: International, deadline: "2027-01-31" }
+              - { name: Round 2, applicants: Domestic, deadline: "2027-05-31" }
+              - { name: Round 3, applicants: International, deadline: "2027-08-31" }
+              - { name: Round 4, applicants: Domestic, deadline: "2027-10-31" }
             items:
-              - '<a href="https://www.monash.edu/study/fees-scholarships/scholarships/find-a-scholarship/co-funded-monash-graduate-scholarship-cf-mgs#scholarship-details" target="_blank">Co-funded Monash Graduate Scholarship (CF-MGS)</a>'
-              - '<a href="https://www.monash.edu/study/fees-scholarships/scholarships/find-a-scholarship/monash-graduate-scholarship-mgs" target="_blank">Monash Graduate Scholarship (MGS)</a>'
-              - '<a href="https://www.monash.edu/study/fees-scholarships/scholarships/find-a-scholarship/research-training-program-scholarship#scholarship-details" target="_blank">Research Training Program (RTP) Stipend</a>'
-              - '<a href="https://www.monash.edu/study/fees-scholarships/scholarships/find-a-scholarship/international-tuition-scholarship" target="_blank">Monash International Tuition Scholarship (MITS)</a>'
-              - '<a href="https://www.monash.edu/study/fees-scholarships/scholarships/find-a-scholarship/maxwell-king-phd-scholarship" target="_blank">Maxwell King PhD Scholarship</a>'
-              - '<a href="https://www.monash.edu/study/fees-scholarships/scholarships/find-a-scholarship/monash-graduate-impact-2030-scholarship" target="_blank">Monash Graduate Impact 2030 Scholarship</a>'
-              # The full Monash list is not a line here: it hangs off "PhD scholarships"
-              # in the sentence above, so this list stays a list of named schemes.
-        # Admission requirements can go in a `notes:` list here. Same shape as
-        # `funding:` (title, link, items), rendered above the scholarships.
+              - name: Monash Graduate Scholarship (MGS)
+                link: https://www.monash.edu/study/fees-scholarships/scholarships/find-a-scholarship/monash-graduate-scholarship-mgs
+              - name: Research Training Program (RTP) Stipend
+                link: https://www.monash.edu/study/fees-scholarships/scholarships/find-a-scholarship/research-training-program-scholarship#scholarship-details
+              - name: Monash International Tuition Scholarship (MITS)
+                link: https://www.monash.edu/study/fees-scholarships/scholarships/find-a-scholarship/international-tuition-scholarship
+          - deadlines:
+              - { name: Deadline, deadline: "2027-01-31" }
+            items:
+              - name: Monash University–China Scholarship Council (CSC) Joint Scholarship
+                link: https://www.monash.edu/study/fees-scholarships/scholarships/find-a-scholarship/monash-university-china-scholarship-council-joint-scholarship-csc
+          - title: Additional Scholarships by Faculty Nomination
+            deadlines:
+              - { name: Deadline, deadline: "2027-10-31" }
+            items:
+              - name: Maxwell King PhD Scholarship
+                link: https://www.monash.edu/study/fees-scholarships/scholarships/find-a-scholarship/maxwell-king-phd-scholarship
+              - name: Monash Graduate Impact 2030 Scholarship
+                link: https://www.monash.edu/study/fees-scholarships/scholarships/find-a-scholarship/monash-graduate-impact-2030-scholarship
+            note: Monash automatically considers eligible applicants for nomination.
 
       - name: Visiting Students
         description: >

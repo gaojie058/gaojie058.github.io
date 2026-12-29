@@ -1,11 +1,13 @@
-primary_name: "Jie (Sophia) Gao"
+primary_name: "Sophia Gao"
+full_name: "Jie (Sophia) Gao"
 secondary_name: ""
-navbar_name: "Jie (Sophia) Gao"
+navbar_name: "Sophia Gao"
 
 positions:
-- name: Malone Postdoc Fellow
-- name: Johns Hopkins University
-  logo: /assets/images/badges/MIT_Social_circle.png  # Logo is optional
+- name: Malone Postdoc Fellow @Johns Hopkins University
+  logo: /assets/images/badges/jhu.png
+- name: Incoming Assistant Professor @Monash University
+  logo: /assets/images/badges/monash.png
 
 affiliations:
 - DSAI

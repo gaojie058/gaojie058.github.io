@@ -3,7 +3,7 @@ layout: null
 title: Group
 permalink: /group/
 description: >-
-  Students, collaborators, and mentors working with Jie (Sophia) Gao on
+  Students, collaborators, and mentors working with Sophia Gao on
   human-centered interpretation of agentic AI.
 ---
 <!doctype html>
@@ -17,11 +17,11 @@ description: >-
   <link rel="stylesheet" href="{{ '/assets/css/group.css' | relative_url }}">
   <script src="{{ '/assets/js/design-sewon.js' | relative_url }}" defer></script>
 </head>
-<body>
+<body id="group">
   <a class="skip-link" href="#main">Skip to content</a>
   <header class="site-header">
     <div class="nav-inner">
-      <a class="nav-name" href="{{ '/' | relative_url }}">Jie Gao</a>
+      <a class="nav-name" href="{{ '/' | relative_url }}">{{ site.data.profile.navbar_name }}</a>
       <button class="menu-toggle" type="button" aria-expanded="false" aria-controls="site-nav">Menu <span aria-hidden="true">＋</span></button>
       <nav id="site-nav" aria-label="Main navigation">
         <a href="{{ '/' | relative_url }}">Home</a>
@@ -43,8 +43,7 @@ description: >-
       <p class="group-invitation">Interested in working with us? <a href="{{ '/monash' | relative_url }}#open-positions">Join IAA Lab <span aria-hidden="true"></span></a></p>
     </header>
 
-    <section class="content-section" aria-labelledby="people-heading">
-      <!-- <div class="section-heading"><h2 id="people-heading">Students &amp; collaborators</h2></div> -->
+    <section class="content-section" aria-label="Current members">
       <ul class="group-grid" role="list">
         {% for member in group.members %}
           {% include group-person.html person=member %}
@@ -55,7 +54,7 @@ description: >-
     {% if group.alumni.size > 0 %}
     <section class="content-section" aria-labelledby="alumni-heading">
       <div class="section-heading"><h2 id="alumni-heading">{{ group.alumni_title | escape }}</h2></div>
-      <ul class="group-grid" role="list">
+      <ul class="group-grid group-alumni" role="list">
         {% for member in group.alumni %}
           {% include group-person.html person=member %}
         {% endfor %}
@@ -67,11 +66,7 @@ description: >-
       <div class="section-heading"><h2 id="acknowledgements-heading">Acknowledgements</h2></div>
       {% for paragraph in group.acknowledgements %}<p>{{ paragraph }}</p>{% endfor %}
     </section> -->
-
-    <footer class="site-footer">
-      <span>{{ site.data.profile.primary_name }}</span>
-      <div><a href="mailto:{{ site.data.profile.email }}">Get in touch</a><a href="{{ '/' | relative_url }}">Home</a><a href="#main">Back to top ↑</a></div>
-    </footer>
   </main>
+  {% include lab-footer.html %}
 </body>
 </html>
